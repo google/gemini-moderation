@@ -1,0 +1,54 @@
+rules_version='2'
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+  // --- HELPER FUNCTIONS ---
+
+  // 1. Check if the user is signed in at all
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  // 2. Check if the user document actually exists in the DB
+  // matches /users/clay@demogfe.com
+  function isKnownUser() {
+    return isSignedIn() &&
+          exists(/databases/$(database)/documents/users/$(request.auth.token.email));
+  }
+
+  // 3. Safe Role Fetch
+  // Reads the 'role' field from the document matching the user's email
+  function getUserRole() {
+    return get(/databases/$(database)/documents/users/$(request.auth.token.email)).data.role;
+  }
+
+  // 4. Role Logic
+  function isWriter() {
+    return isKnownUser() && getUserRole() == 'writer';
+  }
+
+  function isReader() {
+    return isKnownUser() && (getUserRole() == 'reader' || getUserRole() == 'writer');
+  }
+
+  // --- RULES ---
+
+  // Rules Collection: Protected by Role
+  match /rules/{ruleId} {
+    allow read: if isReader();
+    allow write: if isWriter();
+  }
+
+  // Users Collection: Self-Read Only
+  // This allows the admin dashboard to read "clay@demogfe.com" to check permissions
+  match /users/{email} {
+    allow read: if isSignedIn() && request.auth.token.email == email;
+    allow write: if false; // Managed via Firebase Console only
+  }
+
+  // Default Deny
+  match /{document=**} {
+    allow read, write: if false;
+  }
+  }
+}

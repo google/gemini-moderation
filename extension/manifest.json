@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Prompt Moderator (Lite + Local AI)",
+  "version": "0.0.36",
+  "description": "Content moderation with Hybrid Local MobileBERT and Cloud Functions.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.cloudfunctions.net/*",
+    "https://huggingface.co/*",
+    "https://cdn.jsdelivr.net/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

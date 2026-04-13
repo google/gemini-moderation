@@ -1,0 +1,67 @@
+/**
+ * Copyright 2025 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* styles.css - Injected into the page */
+
+#gemini-mod-feedback {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 12px;
+  padding: 6px 12px;
+  margin-top: 8px;
+  border-radius: 16px;
+  display: inline-block;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  z-index: 9999;
+  position: relative;
+}
+
+.mod-loading {
+  color: #5f6368;
+  background-color: #f1f3f4;
+  border: 1px solid #dadce0;
+}
+
+.mod-violation {
+  color: #d93025;
+  background-color: #fce8e6;
+  border: 1px solid #d93025;
+  animation: shake 0.3s;
+}
+
+.mod-safe {
+  color: #137333;
+  background-color: #e6f4ea;
+  border: 1px solid #137333;
+}
+
+@keyframes shake {
+0% { transform: translateX(0); }
+25% { transform: translateX(-4px); }
+50% { transform: translateX(4px); }
+75% { transform: translateX(-4px); }
+100% { transform: translateX(0); }
+}
+
+.mod-response-overlay {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
